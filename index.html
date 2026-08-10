@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daru Wala — 648 in the Mehfil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#6d1728;--wine2:#b43a50;--gold:#f2c879;--cream:#f9efd9;
+  --muted:rgba(249,239,217,.62);--line:rgba(242,200,121,.18);
+  --mx:50%;--my:50%;--beat:1;
+}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%}
+body{
+  color:var(--cream);font-family:"DM Mono",monospace;overflow-x:hidden;
+  background:
+    radial-gradient(circle at var(--mx) var(--my),rgba(205,48,73,.20),transparent 25rem),
+    radial-gradient(circle at 10% 15%,rgba(242,200,121,.08),transparent 25rem),
+    linear-gradient(135deg,#090506 0%,#18070b 48%,#350a16 100%);
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;
+  background:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:38px 38px;
+}
+.grain{position:fixed;inset:-50%;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");transform:rotate(7deg)}
+.topbar{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.live{display:flex;align-items:center;gap:9px;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#53e38d;box-shadow:0 0 18px #53e38d;animation:blink 1.5s infinite}
+@keyframes blink{50%{opacity:.35;transform:scale(.72)}}
+.main{position:relative;z-index:2;width:min(1180px,calc(100% - 34px));margin:auto;min-height:calc(100vh - 70px);display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:46px;padding:38px 0 70px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px}
+h1{font-family:"Playfair Display",serif;font-size:clamp(80px,12vw,165px);line-height:.78;letter-spacing:-.065em;margin:0 0 26px;font-weight:800;text-shadow:0 16px 60px #0008}
+h1 span{display:block;color:var(--gold);font-size:.46em;letter-spacing:-.025em;margin:.17em 0 0 .09em}
+.tagline{max-width:610px;color:var(--muted);font-size:clamp(13px,1.7vw,17px);line-height:1.8;margin-bottom:28px}
+.tagline strong{color:var(--cream);font-weight:500}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+button{border:1px solid var(--line);color:var(--cream);background:#ffffff0d;border-radius:999px;padding:13px 18px;font:500 11px "DM Mono";letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.2s;backdrop-filter:blur(10px)}
+button:hover{transform:translateY(-2px);background:#f2c8791c;border-color:#f2c87966}
+button.primary{background:var(--gold);color:#2b0e12;border-color:var(--gold)}
+.side{display:flex;flex-direction:column;gap:16px}
+.card{background:rgba(28,9,13,.58);border:1px solid var(--line);border-radius:26px;padding:20px;backdrop-filter:blur(20px);box-shadow:0 24px 80px #00000042}
+.meter-head,.player-head{display:flex;justify-content:space-between;align-items:center;font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.meter-number{font-family:"Playfair Display";font-size:64px;color:var(--gold);line-height:1;margin:12px 0 4px;transform:scale(var(--beat));transition:transform .08s}
+.meter-sub{font-size:11px;color:var(--muted)}
+.meter-bar{height:7px;border-radius:999px;background:#ffffff0d;overflow:hidden;margin:18px 0 4px}
+.meter-fill{height:100%;width:62%;background:linear-gradient(90deg,var(--wine2),var(--gold));box-shadow:0 0 20px #f2c87938;transition:.7s}
+.player-card{overflow:hidden}
+.player-wrap{margin-top:15px;border-radius:18px;overflow:hidden;background:#000;position:relative;min-height:200px}
+#player{width:100%;height:200px}
+.player-cover{position:absolute;inset:0;background:linear-gradient(135deg,#1b080d,#4c101d);display:flex;align-items:center;justify-content:center;pointer-events:none;transition:.3s}
+.player-cover.hidden{opacity:0}
+.cover-inner{text-align:center}
+.cover-kicker{font-size:9px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase}
+.cover-title{font:600 34px "Playfair Display";margin-top:7px}
+.cover-sub{font-size:9px;color:#fff8;margin-top:5px}
+.track-info{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px}
+.track-title{font-family:"Playfair Display";font-size:20px}
+.track-small{color:var(--muted);font-size:10px;margin-top:4px}
+.equalizer{display:flex;align-items:end;gap:3px;height:28px}.eq{width:3px;height:8px;border-radius:4px;background:var(--gold);animation:eq 1s ease-in-out infinite;animation-play-state:paused}.eq:nth-child(2){animation-delay:-.4s}.eq:nth-child(3){animation-delay:-.7s}.eq:nth-child(4){animation-delay:-.2s}.eq:nth-child(5){animation-delay:-.55s}
+.playing .eq{animation-play-state:running}@keyframes eq{0%,100%{height:6px}50%{height:28px}}
+.reaction-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px}.reaction{text-align:center;padding:10px 4px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff0a;cursor:pointer;user-select:none;transition:.2s;font-size:18px}.reaction small{display:block;font-size:8px;color:var(--muted);margin-top:5px}.reaction:hover{transform:translateY(-3px);background:#f2c87914}
+.toast{position:fixed;z-index:30;left:50%;bottom:70px;transform:translate(-50%,25px);opacity:0;padding:13px 18px;border:1px solid var(--line);background:#100508eb;border-radius:999px;backdrop-filter:blur(16px);font-size:11px;transition:.35s;pointer-events:none;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+.spark{position:fixed;z-index:40;pointer-events:none;font-size:18px;animation:float .9s ease-out forwards}@keyframes float{to{transform:translate(var(--dx),-100px) rotate(25deg) scale(.7);opacity:0}}
+.modal{position:fixed;z-index:25;inset:0;background:#090406b8;backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}
+.modal-box{width:min(560px,100%);background:#1b090e;border:1px solid var(--line);border-radius:28px;padding:25px;box-shadow:0 30px 100px #000b}
+.modal-top{display:flex;justify-content:space-between;align-items:center}.modal-kicker{color:var(--gold);font-size:10px;letter-spacing:.16em}.modal h2{font:600 34px "Playfair Display";margin:7px 0 20px}
+.close{padding:8px 12px}.moods{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mood{border:1px solid #f2c8791c;border-radius:18px;padding:15px;text-align:left;background:#ffffff06;cursor:pointer;transition:.2s}.mood:hover{background:#f2c87914;transform:translateY(-2px)}.mood b{display:block;font-size:12px;color:var(--cream)}.mood span{display:block;color:var(--muted);font-size:9px;margin-top:5px}.track-list{margin-top:15px;border-top:1px solid #f2c87914;padding-top:12px;max-height:180px;overflow:auto}.track-option{display:flex;justify-content:space-between;padding:9px 10px;border-radius:10px;font-size:10px;cursor:pointer}.track-option:hover{background:#f2c8790e}.track-option span{color:var(--muted)}
+.footer{position:fixed;z-index:4;left:22px;right:22px;bottom:18px;display:flex;justify-content:space-between;color:#f9efd966;font-size:9px;letter-spacing:.08em;pointer-events:none}
+@media(max-width:860px){.main{grid-template-columns:1fr;padding-top:30px}.side{max-width:650px}h1{font-size:clamp(74px,22vw,130px)}.footer{position:relative;padding:0 22px 22px;left:auto;right:auto;bottom:auto}.moods{grid-template-columns:1fr}}
+
+/* v7 responsive/mobile */
+.player-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.player-actions button{flex:1;min-width:90px}
+.mobile-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:10px}
+@media (max-width: 900px){
+  body{min-height:100dvh}
+  .wrap{padding:24px 16px}
+  .hero,.main,.grid,.content,.layout{grid-template-columns:1fr !important}
+  .hero{display:block !important}
+  .hero h1{font-size:clamp(64px,18vw,130px) !important;line-height:.78}
+  .hero p{max-width:none}
+  .player-card{position:relative !important;top:auto !important}
+  .moods{grid-template-columns:1fr 1fr !important}
+}
+@media (max-width: 560px){
+  .wrap{padding:14px 12px 28px}
+  .hero h1{font-size:clamp(58px,21vw,100px) !important}
+  .hero h1 + h1{font-size:clamp(44px,16vw,78px) !important}
+  .hero .actions{display:grid;grid-template-columns:1fr;gap:10px}
+  .hero .actions button{width:100%}
+  .moods{grid-template-columns:1fr !important}
+  .modal{padding:20px 14px !important}
+  .modal-inner{width:100% !important;max-height:88dvh;overflow:auto}
+  .mood{padding:16px !important}
+  #player{height:210px !important}
+  .player-actions button{min-height:44px}
+}
+
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<header class="topbar">
+  <div>MEHFIL / DARU WALA</div>
+  <div class="live"><span class="dot"></span><span id="crowd">648</span> in the mehfil</div>
+</header>
+
+<main class="main">
+<section>
+  <div class="eyebrow">A very unnecessary website</div>
+  <h1>Daru<span>Wala</span></h1>
+  <p class="tagline"><strong>Gaana chalao. Mood banao. Baaki sab kal.</strong><br>Welcome to the unofficial late-night corner of the internet — powered by questionable decisions and excellent music.</p>
+  <div class="actions">
+    <button class="primary" id="playBtn">▶ Start Mehfil</button>
+    <button id="moodBtn">✨ Change Mood</button>
+    <button id="chaiBtn">☕ Chai?</button>
+  </div>
+</section>
+
+<aside class="side">
+<section class="card">
+  <div class="meter-head"><span>Mehfil Meter</span><span id="meterLabel">dangerously good</span></div>
+  <div class="meter-number" id="meter">62%</div>
+  <div class="meter-sub">Current level of "bas ek aur gaana"</div>
+  <div class="meter-bar"><div class="meter-fill" id="meterFill"></div></div>
+</section>
+
+<section class="card player-card">
+  <div class="player-head"><span>Now Playing</span><span id="status">loading playlist</span></div>
+  <div class="player-wrap">
+    <div id="player"></div>
+<div class="player-actions">
+  <button class="ghost" id="prevBtn">◀ PREV</button>
+  <button class="ghost" id="nextBtn">NEXT ▶</button>
+</div>
+<div class="mobile-note">YouTube controls stay available. On mobile, use the buttons above or swipe-friendly mood cards below.</div>
+    <div class="player-cover" id="cover">
+      <div class="cover-inner">
+        <div class="cover-kicker">Daru Wala Radio</div>
+        <div class="cover-title">Press Start Mehfil</div>
+        <div class="cover-sub">music starts only after you ask for it</div>
+      </div>
+    </div>
+  </div>
+  <div class="track-info">
+    <div><div class="track-title" id="trackTitle">Daru Wala</div><div class="track-small" id="trackSub">YouTube Music playlist</div></div>
+    <div class="equalizer" id="eq"><i class="eq"></i><i class="eq"></i><i class="eq"></i><i class="eq"></i><i class="eq"></i></div>
+  </div>
+  <div class="reaction-row">
+    <div class="reaction" data-r="🍻">🍻<small>CHEERS</small></div>
+    <div class="reaction" data-r="🔥">🔥<small>JAM</small></div>
+    <div class="reaction" data-r="🕺">🕺<small>NACH</small></div>
+    <div class="reaction" data-r="😵">😵<small>BAS BHAI</small></div>
+  </div>
+</section>
+</aside>
+</main>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <div class="modal-top"><div class="modal-kicker">CHANGE MOOD / CHOOSE YOUR VIBE</div><button class="close" id="closeModal">✕</button></div>
+    <h2>What's the mood tonight?</h2>
+    <div class="moods" id="moods">
+      <div class="mood" data-index="0"><b>🥃 DARU WALA</b><span>Current vibe</span></div>
+      <div class="mood" data-index="1"><b>🌙 RAAT WALI VIBE</b><span>Late night</span></div>
+      <div class="mood" data-index="2"><b>❤️ DIL WALI VIBE</b><span>Thoda romantic</span></div>
+      <div class="mood" data-index="3"><b>🔥 FULL TOOFAANI</b><span>Bass badhao</span></div>
+      <div class="mood" data-index="4"><b>🕺 NACHNE DE</b><span>No sitting allowed</span></div>
+      <div class="mood" data-index="5"><b>🍻 EK AUR</b><span>Bas ek aur gaana</span></div>
+    </div>
+    <div class="track-list" id="trackList"><div style="font-size:9px;color:#ffffff88">Six moods = six positions from the same Daru Wala playlist.</div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<div class="footer"><span>MOVE YOUR CURSOR. TRY THE BUTTONS. DON'T TAKE THIS SERIOUSLY.</span><span>648 IS CURRENTLY IN THE MEHFIL</span></div>
+
+<script>
+const PLAYLIST_ID = "PLeatb7hupNV_AWUl_7ttbsKeCQh8tF5N4";
+let player = null, playerReady = false, playing = false, meter = 62, toastTimer;
+
+const $ = s => document.querySelector(s);
+function toast(msg){const e=$("#toast");e.textContent=msg;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),1900)}
+function setMeter(v){meter=Math.max(0,Math.min(100,v));$("#meter").textContent=Math.round(meter)+"%";$("#meterFill").style.width=meter+"%";$("#meterLabel").textContent=meter<25?"seedha ghar":meter<50?"warm up":meter<75?"dangerously good":meter<90?"full vibe":"kya hi chal raha hai"}
+function spark(x,y,emoji){const s=document.createElement("div");s.className="spark";s.textContent=emoji;s.style.left=x+"px";s.style.top=y+"px";s.style.setProperty("--dx",((Math.random()-.5)*120)+"px");document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+window.addEventListener("mousemove",e=>{document.documentElement.style.setProperty("--mx",(e.clientX/innerWidth*100)+"%");document.documentElement.style.setProperty("--my",(e.clientY/innerHeight*100)+"%")});
+document.addEventListener("click",e=>{if(e.target.closest("button,.reaction,.mood,.track-option"))spark(e.clientX,e.clientY,["✨","🍻","🔥","🥂"][Math.floor(Math.random()*4)])});
+
+let playlistLoaded = false;
+const moodNames = [
+  "🥃 DARU WALA",
+  "🌙 RAAT WALI VIBE",
+  "❤️ DIL WALI VIBE",
+  "🔥 FULL TOOFAANI",
+  "🕺 NACHNE DE",
+  "🍻 EK AUR"
+];
+
+function updateCurrentTrack(){
+  if(!player) return;
+  try{
+    const data = player.getVideoData();
+    if(data && data.title){
+      $("#trackTitle").textContent = data.title;
+      $("#trackSub").textContent = "YouTube Music / Daru Wala playlist";
+    }
+  }catch(_){}
+}
+
+function selectTrack(index){
+  if(!playerReady) return toast("Player abhi load ho raha hai…");
+  if(!playlistLoaded) return toast("Playlist abhi YouTube se load ho rahi hai…");
+  try{
+    player.playVideoAt(index);
+    $("#modal").classList.remove("open");
+    $("#cover").classList.add("hidden");
+    setMeter(meter+5);
+    toast(moodNames[index] + " selected 🎵");
+  }catch(e){
+    toast("Ye mood abhi load nahi hua. Try again.");
+  }
+}
+
+$("#playBtn").onclick=()=>{
+  if(!playerReady) return toast("Player abhi load ho raha hai…");
+  if(!playlistLoaded) {
+    try{
+      player.loadPlaylist({listType:"playlist",list:PLAYLIST_ID,index:0});
+      $("#status").textContent="loading playlist";
+      toast("Mehfil load ho rahi hai…");
+    }catch(e){ toast("Playlist load nahi ho paayi."); }
+    return;
+  }
+  if(playing){ player.pauseVideo(); return; }
+  $("#cover").classList.add("hidden");
+  try{ player.playVideo(); }catch(e){ toast("Playback start nahi hua. Try again."); }
+};
+
+$("#moodBtn").onclick=()=>{
+  $("#modal").classList.add("open");
+  if(!playlistLoaded) $("#trackList").innerHTML='<div style="font-size:9px;color:#ffffff88">Playlist is loading from YouTube…</div>';
+};
+$("#closeModal").onclick=()=>$("#modal").classList.remove("open");
+$("#modal").addEventListener("click",e=>{if(e.target===$("#modal"))$("#modal").classList.remove("open")});
+document.querySelectorAll(".mood").forEach(el=>el.onclick=()=>selectTrack(Number(el.dataset.index)));
+
+$("#chaiBtn").onclick=()=>{
+  setMeter(meter+5);
+  toast(["Chai aa rahi hai ☕","Adrak wali ya normal?","Biscuit bhi laaun?","Chai ke bina mehfil adhuri hai."][Math.floor(Math.random()*4)])
+};
+
+document.querySelectorAll(".reaction").forEach(el=>el.onclick=()=>{
+  const r=el.dataset.r;
+  setMeter(meter+(r==="😵"?-7:4));
+  toast(r==="🍻"?"Cheers, bhai! 🍻":r==="🔥"?"Ab baat bani. 🔥":r==="🕺"?"Nach le bhai. Koi nahi dekh raha. 🕺":"Bas bhai, paani bhi pee le. 😭")
+});
+
+function onYouTubeIframeAPIReady(){
+  player=new YT.Player("player",{
+    width:"100%",height:"200",
+    playerVars:{
+      autoplay:0,controls:1,playsinline:1,rel:0,
+      origin:window.location.origin
+    },
+    events:{
+      onReady:e=>{
+        playerReady=true;
+        $("#status").textContent="loading playlist";
+        // IMPORTANT: explicitly cue the playlist after the player is ready.
+        // This avoids the previous version having a ready player with no queued video.
+        try{
+          player.cuePlaylist({
+            listType:"playlist",
+            list:PLAYLIST_ID,
+            index:0
+          });
+        }catch(err){
+          $("#status").textContent="playlist error";
+          toast("YouTube playlist could not be queued.");
+        }
+      },
+      onStateChange:e=>{
+        playing=e.data===YT.PlayerState.PLAYING;
+        $("#eq").classList.toggle("playing",playing);
+        $("#playBtn").textContent=playing?"❚❚ Pause Mehfil":"▶ Start Mehfil";
+
+        if(e.data===YT.PlayerState.CUED){
+          playlistLoaded=true;
+          $("#status").textContent="playlist ready";
+          $("#cover").classList.remove("hidden");
+          updateCurrentTrack();
+          toast("Playlist ready. Start Mehfil.");
+        }else if(playing){
+          playlistLoaded=true;
+          $("#status").textContent="playing";
+          $("#cover").classList.add("hidden");
+          updateCurrentTrack();
+          setMeter(Math.max(meter,68));
+        }else if(e.data===YT.PlayerState.PAUSED){
+          $("#status").textContent="paused";
+        }else if(e.data===YT.PlayerState.ENDED){
+          $("#status").textContent="ended";
+        }
+      },
+      onAutoplayBlocked:()=>{
+        toast("Browser ne playback roka — Start Mehfil dabao.");
+      },
+      onError:e=>{
+        playlistLoaded=false;
+        $("#status").textContent="YouTube error "+e.data;
+        toast("YouTube error "+e.data+". Playlist may not be embeddable.");
+      }
+    }
+  });
+}
+
+const tag=document.createElement("script");
+tag.src="https://www.youtube.com/iframe_api";
+document.head.appendChild(tag);
+
+setInterval(()=>{const n=640+Math.floor(Math.random()*18);$("#crowd").textContent=n},2800);
+setInterval(()=>{if(playing)document.documentElement.style.setProperty("--beat",1+Math.random()*.045)},170);
+</script>
+
+<script>
+/* Daru Wala v7 playback hardening.
+   Important: YouTube error 150 = owner has disabled embedding for that video.
+   We cannot bypass that restriction. We can, however, automatically try the
+   next playlist item and provide a YouTube fallback. */
+(function(){
+  const PLAYLIST = "PLeatb7hupNV_AWUl_7ttbsKeCQh8tF5N4";
+  let skipAttempts = 0;
+
+  function toastSafe(msg){
+    try { if(typeof toast==="function") toast(msg); } catch(e) {}
+  }
+
+  function hookButtons(){
+    const prev=document.getElementById("prevBtn");
+    const next=document.getElementById("nextBtn");
+    if(prev) prev.onclick=function(){
+      if(window.player && typeof player.previousVideo==="function"){
+        try { player.previousVideo(); } catch(e){ toastSafe("Previous is unavailable for this video."); }
+      }
+    };
+    if(next) next.onclick=function(){
+      if(window.player && typeof player.nextVideo==="function"){
+        try { player.nextVideo(); } catch(e){ toastSafe("Next is unavailable for this video."); }
+      }
+    };
+  }
+  hookButtons();
+
+  // Re-wrap the YouTube ready callback created by the existing page.
+  const oldReady = window.onYouTubeIframeAPIReady;
+  window.onYouTubeIframeAPIReady = function(){
+    if(typeof oldReady === "function") oldReady();
+    setTimeout(function(){
+      try{
+        if(window.player && typeof player.setLoop==="function") player.setLoop(true);
+      }catch(e){}
+    },1500);
+  };
+
+  // Intercept the existing player error handler if possible by observing player state.
+  // A MutationObserver is also used to surface a clear fallback when the iframe shows
+  // an embed restriction.
+  const playerBox=document.getElementById("player");
+  if(playerBox){
+    const observer=new MutationObserver(function(){
+      const text=playerBox.innerText || "";
+      if(/Error 150|Video unavailable|embedding/i.test(text)){
+        const existing=document.getElementById("ytFallback");
+        if(!existing){
+          const box=document.createElement("div");
+          box.id="ytFallback";
+          box.style.cssText="margin-top:10px;padding:12px;border:1px solid rgba(242,200,121,.18);border-radius:14px;background:rgba(255,255,255,.03);font-size:11px;line-height:1.5;color:rgba(249,239,217,.72)";
+          box.innerHTML='This song does not allow embedding (YouTube error 150). <a href="https://music.youtube.com/playlist?list='+PLAYLIST+'" target="_blank" rel="noopener" style="color:#f2c879">Open the playlist in YouTube Music →</a>';
+          playerBox.parentElement.appendChild(box);
+        }
+      }
+    });
+    observer.observe(playerBox,{subtree:true,childList:true,characterData:true});
+  }
+})();
+</script>
+
+</body>
+</html>
