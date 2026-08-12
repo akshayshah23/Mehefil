@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>mehefil.</title>
+<style>
+:root{--accent:#ffc857;--accent2:#ff7a59;--text:#f7f1e7;--muted:#aaa3a0;--panel:rgba(12,12,17,.72);--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:#07080c}
+body{overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:
+radial-gradient(circle at 20% 20%,var(--glow1,#5a2418) 0,transparent 36%),
+radial-gradient(circle at 85% 70%,var(--glow2,#17144a) 0,transparent 34%),
+linear-gradient(135deg,#07080c,#120d13 55%,#07080c);transition:background 700ms ease}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:44px 44px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+.app{max-width:1500px;margin:auto;padding:24px 28px 90px}.top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:24px}.logo{font-size:28px;font-weight:900;letter-spacing:-1.5px}.logo i{color:var(--accent);font-style:normal}.live{display:flex;align-items:center;gap:9px;color:#c9c4c2;font-size:14px}.dot{width:9px;height:9px;border-radius:50%;background:#4ee68a;box-shadow:0 0 16px #4ee68a}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);gap:24px}.hero,.player{border:1px solid var(--line);background:rgba(9,10,15,.68);backdrop-filter:blur(18px);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.hero{min-height:700px;padding:42px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}.hero:before{content:"";position:absolute;inset:0;background-image:var(--hero-image,none);background-size:cover;background-position:center;opacity:.22;filter:saturate(1.15);transition:opacity .5s}.hero>*{position:relative}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:3px;color:var(--accent);text-transform:uppercase}.title{font-family:Georgia,serif;font-size:clamp(64px,8vw,126px);line-height:.85;letter-spacing:-6px;margin:18px 0}.desc{font-size:18px;color:#d6cfca;max-width:690px;line-height:1.6}.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{border:1px solid var(--line);background:rgba(255,255,255,.045);color:var(--text);border-radius:999px;padding:14px 20px;font-size:16px;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-2px);border-color:rgba(255,200,87,.5);background:rgba(255,255,255,.08)}.btn.primary{background:var(--accent);color:#111;border-color:var(--accent);font-weight:900}.btn.small{padding:10px 14px;font-size:14px}.mode{display:flex;align-items:center;gap:12px;margin-top:20px}.toggle{width:54px;height:30px;border-radius:30px;background:#24252c;border:1px solid var(--line);position:relative;cursor:pointer}.toggle span{width:22px;height:22px;border-radius:50%;position:absolute;left:3px;top:3px;background:#ddd;transition:.2s}.toggle.on{background:var(--accent)}.toggle.on span{left:27px;background:#151515}
+.player{padding:18px;display:flex;flex-direction:column;min-height:700px}.screen{min-height:380px;border-radius:22px;overflow:hidden;background:#020308;border:1px solid rgba(255,255,255,.08);position:relative}.screen iframe{width:100%;height:380px;border:0;display:block}.screen.audio iframe{width:2px;height:2px;position:absolute;left:-10px;top:-10px;opacity:.01}.screen.audio{min-height:170px;background:radial-gradient(circle at 50% 40%,rgba(255,200,87,.2),transparent 35%),#090b10}.audio-art{display:none;height:170px;align-items:center;justify-content:center;flex-direction:column;gap:10px}.screen.audio .audio-art{display:flex}.vinyl{font-size:54px;animation:spin 5s linear infinite}.screen:not(.audio) .vinyl{display:none}@keyframes spin{to{transform:rotate(360deg)}}
+.now{padding:18px 4px 8px;display:flex;align-items:center;justify-content:space-between;gap:16px}.song{min-width:0}.song strong{display:block;font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.song span{color:var(--muted);font-size:14px}.controls{display:flex;align-items:center;gap:8px}.circle{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:white;cursor:pointer;font-size:18px}.circle.play{background:var(--accent);color:#111;border-color:var(--accent);font-size:20px}
+.meter{margin-top:8px;padding:16px;border-top:1px solid var(--line)}.meterline{display:flex;justify-content:space-between;font-size:13px;color:#c9c1bd}.bar{height:10px;border-radius:10px;background:#25262c;margin-top:9px;overflow:hidden}.fill{height:100%;width:62%;background:linear-gradient(90deg,#ef6a7a,#ffc857);transition:width .5s}.reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.react{border:1px solid var(--line);background:rgba(255,255,255,.04);color:white;border-radius:999px;padding:9px 12px;cursor:pointer}.react b{margin-left:4px}
+.section{margin-top:24px}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.section-head h2{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin:0}.catalog{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.card{position:relative;min-height:112px;padding:16px;border:1px solid var(--line);border-radius:18px;background:rgba(10,11,15,.66);cursor:pointer;overflow:hidden;transition:.2s}.card:before{content:"";position:absolute;inset:0;background:var(--card-bg);background-size:cover;background-position:center;opacity:.35}.card>*{position:relative}.card:hover,.card.active{transform:translateY(-3px);border-color:var(--accent)}.card.active{box-shadow:0 0 0 1px rgba(255,200,87,.18),0 18px 35px rgba(0,0,0,.3)}.emoji{font-size:25px}.card strong{display:block;margin-top:9px}.card small{display:block;color:#a9a3a0;margin-top:3px}
+.modal{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);backdrop-filter:blur(16px);display:none;padding:24px;overflow:auto}.modal.open{display:flex;align-items:center;justify-content:center}.dialog{width:min(1000px,100%);max-height:90vh;overflow:auto;background:#100c12;border:1px solid rgba(255,255,255,.13);border-radius:28px;padding:24px;box-shadow:0 40px 120px #000}.dialog-head{display:flex;justify-content:space-between;align-items:center}.dialog h2{font-family:Georgia,serif;font-size:42px;margin:8px 0}.search{width:100%;margin:15px 0;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#17131a;color:white;font-size:16px;outline:none}.list{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.item{display:flex;gap:14px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.035);cursor:pointer}.item:hover{border-color:var(--accent)}.item .emoji{font-size:28px}.theme-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.theme{min-height:150px;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;position:relative;background-size:cover;background-position:center;padding:15px;display:flex;align-items:flex-end}.theme:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(0,0,0,.8));}.theme span{position:relative;z-index:1;font-weight:800}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(120px);background:#11141a;border:1px solid var(--line);padding:13px 18px;border-radius:999px;z-index:50;transition:.25s;box-shadow:0 20px 50px rgba(0,0,0,.35)}.toast.show{transform:translateX(-50%) translateY(0)}
+.footer-note{color:#8d8784;font-size:12px;margin-top:20px;text-align:center}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.hero,.player{min-height:auto}.catalog{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:650px){.app{padding:15px 12px 80px}.top{margin-bottom:14px}.logo{font-size:23px}.hero{padding:26px 20px;min-height:520px;border-radius:22px}.title{font-size:64px;letter-spacing:-4px}.desc{font-size:15px}.actions .btn{flex:1 1 auto}.player{padding:10px;border-radius:22px}.screen{min-height:240px}.screen iframe{height:240px}.screen.audio{min-height:140px}.screen.audio .audio-art{height:140px}.now{align-items:flex-start}.controls{flex-shrink:0}.circle{width:38px;height:38px}.catalog{grid-template-columns:repeat(2,1fr)}.list{grid-template-columns:1fr}.theme-list{grid-template-columns:repeat(2,1fr)}.dialog h2{font-size:32px}.live{font-size:12px}.mode{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top"><div class="logo">mehefil<i>.</i></div><div class="live"><span class="dot"></span><b id="liveCount">648</b> in this mehfil</div></div>
+  <main class="layout">
+    <section class="hero" id="hero">
+      <div class="eyebrow" id="eyebrow">BAR COUNTER · DARU VALI MEHEFIL</div>
+      <h1 class="title" id="title">Daru Vali</h1>
+      <p class="desc" id="desc">Dost, daru, gaane aur raat ki baatein. Bas mehfil jami rehni chahiye.</p>
+      <div class="actions">
+        <button class="btn primary" id="startBtn">▶ Start Mehfil</button>
+        <button class="btn" id="mehfilBtn">✨ Change Mehfil</button>
+        <button class="btn" id="themeBtn">🎨 Change Theme</button>
+      </div>
+      <div class="mode"><span>🎧 Audio Mode</span><button class="toggle" id="audioToggle" aria-label="Toggle audio mode"><span></span></button><span id="modeLabel">Video</span></div>
+      <div class="footer-note">Audio mode keeps the YouTube player running while the video is visually hidden. Lock-screen/background playback depends on the browser/device.</div>
+    </section>
+    <section class="player">
+      <div class="screen" id="screen">
+        <div class="audio-art"><div class="vinyl">💿</div><strong>Audio mode</strong><span id="audioStatus">Waiting for the mehfil...</span></div>
+        <div id="playerHost"></div>
+      </div>
+      <div class="now">
+        <div class="song"><strong id="songTitle">Waiting for your mehfil...</strong><span id="songArtist">Press Start Mehfil</span></div>
+        <div class="controls">
+          <button class="circle" id="prevBtn">⏮</button><button class="circle play" id="playBtn">▶</button><button class="circle" id="nextBtn">⏭</button>
+        </div>
+      </div>
+      <div class="meter"><div class="meterline"><span>🔥 MEHEFIL METER</span><b id="meterValue">62%</b></div><div class="bar"><div class="fill" id="meterFill"></div></div><div class="reactions">
+        <button class="react" data-r="fire">🔥 <b>0</b></button><button class="react" data-r="dance">🕺 <b>0</b></button><button class="react" data-r="love">❤️ <b>0</b></button><button class="react" data-r="laugh">😂 <b>0</b></button><button class="react" data-r="beer">🍺 <b>0</b></button><button class="react" data-r="wow">😳 <b>0</b></button>
+      </div></div>
+    </section>
+  </main>
+  <section class="section"><div class="section-head"><h2>Quick Mehefil</h2><button class="btn small" id="catalogBtn">View all</button></div><div class="catalog" id="catalog"></div></section>
+</div>
+
+<div class="modal" id="mehfilModal"><div class="dialog"><div class="dialog-head"><div><div class="eyebrow">CHANGE MEHFIL</div><h2>Where are we sitting?</h2></div><button class="btn small" onclick="closeModal('mehfilModal')">✕</button></div><input class="search" id="searchInput" placeholder="Search any mehefil..."><div class="list" id="mehfilList"></div></div></div>
+<div class="modal" id="themeModal"><div class="dialog"><div class="dialog-head"><div><div class="eyebrow">CHANGE THEME</div><h2 id="themeHeading">Choose your seat</h2></div><button class="btn small" onclick="closeModal('themeModal')">✕</button></div><div class="theme-list" id="themeList"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+const MEHFILS = [
+ {id:'daru',name:'Daru Vali Mehefil',short:'Daru Vali',emoji:'🍺',tag:'Dost, daru aur raat bhar ki mehfil',desc:'Dost, daru, gaane aur raat ki baatein. Bas mehfil jami rehni chahiye.',playlist:'PLeatb7hupNV_AWUl_7ttbsKeCQh8tF5N4',themes:[['Rooftop','🌃'],['Bar Counter','🍸'],['Friends Table','🥃'],['Late Night Drive','🚗'],['Dark Corner','🌙']]},
+ {id:'bus',name:'Bus Vali Mehefil',short:'Bus Vali',emoji:'🚌',tag:'Safar, raaste aur yaadein',desc:'Window seat pakdo. Gaane lagao. Agla stop mood hai.',playlist:'PLmrzljTFgnQD5PO9sgJtdEIadZYVsO7C0',themes:[['Window Seat','🪟'],['Front Seat','🚌'],['Driver Cabin','🛞'],['Back Seat','🎒'],['Rainy Window','🌧️']]},
+ {id:'saloon',name:'Saloon Vali Mehefil',short:'Saloon Vali',emoji:'✂️',tag:'Style, swag aur self care',desc:'Mirror ke saamne hero entry. Background mein full swag.',playlist:'PLrxR7YTmIc0KwY2Y2zn4DONr71empChva',themes:[['Barber Chair','💈'],['Mirror Seat','🪞'],['Waiting Area','🛋️'],['Classic Salon','💇'],['After Hours','🌙']]},
+ {id:'sad',name:'Sad Mehefil',short:'Sad Mehefil',emoji:'💔',tag:'Dil halka karne wale gaane',desc:'Kabhi kabhi gaane hi therapist hote hain.',playlist:'PLD3D38094FD996326',themes:[['Rain Window','🌧️'],['Empty Room','🕯️'],['Midnight Bed','🌙'],['Rooftop Alone','🌃'],['Last Message','📱']]},
+ {id:'pyaar',name:'Pyaar Vali Mehefil',short:'Pyaar Vali',emoji:'❤️',tag:'Pyaar, ehsaas aur gaane',desc:'Do log, ek playlist aur bahut saari feelings.',playlist:'PLgzTt0k8mXzGnLoBX2d7nEr7nT_0XUlWe',themes:[['Sunset Date','🌅'],['Candlelight','🕯️'],['Window Seat','🪟'],['Rooftop Date','🌃'],['Cafe Corner','☕']]},
+ {id:'naach',name:'Naach Vali Mehefil',short:'Naach Vali',emoji:'🕺',tag:'Dance, beats & party',desc:'Sitting prohibited. Nachna mandatory.',playlist:'PLrxR7YTmIc0KwY2Y2zn4DONr71empChva',themes:[['Dance Floor','🪩'],['DJ Booth','🎧'],['Wedding Floor','💃'],['Neon Party','🌈'],['Bas Nach','🔥']]},
+ {id:'raat',name:'Raat Vali Mehefil',short:'Raat Vali',emoji:'🌙',tag:'Raat, khamoshi aur gaane',desc:'Lights low. Volume right. Raat apni.',playlist:'PLgzTt0k8mXzGnLoBX2d7nEr7nT_0XUlWe',themes:[['City Lights','🌃'],['Moon Balcony','🌙'],['Night Drive','🚘'],['Terrace','✨'],['Dark Room','🖤']]},
+ {id:'drive',name:'Drive Vali Mehefil',short:'Drive Vali',emoji:'🚗',tag:'Long drive, loud music',desc:'Highway seedha. Playlist endless.',playlist:'PLmrzljTFgnQD5PO9sgJtdEIadZYVsO7C0',themes:[['Highway','🛣️'],['Dashboard','🚘'],['Rain Drive','🌧️'],['Sunset Drive','🌇'],['Midnight Drive','🌙']]},
+ {id:'chai',name:'Chai Vali Mehefil',short:'Chai Vali',emoji:'☕',tag:'Chai, baarish aur gaane',desc:'Ek cup chai aur ek aur gaana.',playlist:'PLc7Tj6W0jXh6WJ1pMETh0TVQDcHrA14RH',themes:[['Rain Chai','🌧️'],['Balcony','🏙️'],['Cafe','☕'],['Veranda','🌿'],['Winter Shawl','🧣']]},
+ {id:'yaadon',name:'Yaadon Vali Mehefil',short:'Yaadon Vali',emoji:'🧡',tag:'Purani yaadein, purane gaane',desc:'Kuch gaane time machine hote hain.',playlist:'PLCOffvKIv6bcSvxOxhyPgg4MH_fhFk-pO',themes:[['Old Radio','📻'],['Photo Album','📸'],['80s Room','📼'],['Grandpa Chair','🪑'],['Cassette Night','📼']]},
+ {id:'bakchodi',name:'Bakchodi Vali Mehefil',short:'Bakchodi Vali',emoji:'😂',tag:'Masti, memes & bakchodi',desc:'Logic bahar. Volume andar.',playlist:'PLrxR7YTmIc0KwY2Y2zn4DONr71empChva',themes:[['Friends Room','😂'],['Dhaba','🍽️'],['Gaming Den','🎮'],['Rooftop Masti','😎'],['Mess Table','🍟']]},
+ {id:'toofani',name:'Toofani Mehefil',short:'Toofani',emoji:'🔥',tag:'Energy high, volume high',desc:'Bass badhao. Neighbours ko sorry.',playlist:'PLrxR7YTmIc0KwY2Y2zn4DONr71empChva',themes:[['Festival','🎉'],['Concert','🎤'],['DJ Night','🎧'],['Fire Mode','🔥'],['Strobe Room','⚡']]},
+ {id:'bas-ek-aur',name:'Bas Ek Aur Mehefil',short:'Bas Ek Aur',emoji:'😳',tag:'Bas ek aur gaana... phir pakka band',desc:'Hum sab jaante hain woh “ek aur” kabhi last nahi hota.',playlist:'PLgzTt0k8mXzGnLoBX2d7nEr7nT_0XUlWe',themes:[['Last Song','🎵'],['After Party','🥂'],['2AM Sofa','🛋️'],['Kitchen Hangout','🍕'],['Dawn','🌅']]},
+ {id:'60s',name:'60s Vali Mehefil',short:'60s Vali',emoji:'📻',tag:'Sunehre 60s ke nagme',desc:'Kishore, Rafi, Lata aur golden-era vibes.',playlist:'PLCOffvKIv6bcSvxOxhyPgg4MH_fhFk-pO',themes:[['Vintage Radio','📻'],['Black & White','🎞️'],['Old Cinema','🎬'],['Living Room','🛋️'],['Vinyl Corner','💿']]},
+ {id:'90s',name:'90s Vali Mehefil',short:'90s Vali',emoji:'📼',tag:'90s ke asli maze',desc:'Kumar Sanu, Alka, Udit aur nostalgia overload.',playlist:'PLmrzljTFgnQD5PO9sgJtdEIadZYVsO7C0',themes:[['Cassette Room','📼'],['Video Parlour','📺'],['College Canteen','🥤'],['Scooter Ride','🛵'],['90s Bedroom','🛏️']]}
+];
+
+const bgPresets = [
+ ['#5a2418','#17144a'],['#153d55','#10162f'],['#472019','#27112f'],['#202334','#2d1624'],['#512029','#1b1e44'],['#3b145d','#0f2d44'],['#121a45','#341b52'],['#152c3d','#4b2517'],['#3e2817','#122e2b'],['#32231b','#2a1835'],['#301a25','#102b39'],['#5b2412','#26103d'],['#3d2020','#14182e'],['#2b251b','#3b1d31'],['#182438','#35251a']
+];
+let selected=MEHFILS[0], selectedTheme=0, player=null, ready=false, started=false, audio=false, switching=false, retry=0;
+const counts={fire:0,dance:0,love:0,laugh:0,beer:0,wow:0};
+
+function $(id){return document.getElementById(id)}
+function toast(t){const x=$('toast');x.textContent=t;x.classList.add('show');clearTimeout(window._toast);window._toast=setTimeout(()=>x.classList.remove('show'),2200)}
+function openModal(id){$(id).classList.add('open')}
+function closeModal(id){$(id).classList.remove('open')}
+window.closeModal=closeModal;
+
+function applyTheme(){
+ const [g1,g2]=bgPresets[MEHFILS.indexOf(selected)%bgPresets.length];
+ document.documentElement.style.setProperty('--glow1',g1);document.documentElement.style.setProperty('--glow2',g2);
+ const theme=selected.themes[selectedTheme];
+ $('eyebrow').textContent=theme[0].toUpperCase()+' · '+selected.name.toUpperCase();
+ $('title').textContent=selected.short;
+ $('desc').textContent=selected.desc;
+ $('themeHeading').textContent=selected.name+' · choose your seat';
+ document.title='mehefil. · '+selected.name;
+ // AI-generated Daru artwork is used as a cinematic texture when on Daru; other themes get scene-specific CSS art.
+ $('hero').style.setProperty('--hero-image', selected.id==='daru' ? "url('assets/ai-daru-mehefil.png')" : 'none');
+ renderThemes();
+ renderCatalog();
+}
+function renderCatalog(filter=''){
+ const c=$('catalog');c.innerHTML='';
+ MEHFILS.filter(m=>m.name.toLowerCase().includes(filter.toLowerCase())).slice(0,10).forEach(m=>{
+   const el=document.createElement('div');el.className='card '+(m.id===selected.id?'active':'');el.style.setProperty('--card-bg', sceneGradient(m.id,0));
+   el.innerHTML='<div class="emoji">'+m.emoji+'</div><strong>'+m.short+'</strong><small>'+m.tag+'</small>';
+   el.onclick=()=>selectMehfil(m.id);c.appendChild(el);
+ });
+}
+function renderMehfilList(filter=''){
+ const l=$('mehfilList');l.innerHTML='';
+ MEHFILS.filter(m=>m.name.toLowerCase().includes(filter.toLowerCase())||m.tag.toLowerCase().includes(filter.toLowerCase())).forEach(m=>{
+   const el=document.createElement('div');el.className='item';el.innerHTML='<div class="emoji">'+m.emoji+'</div><div><strong>'+m.name+'</strong><div style="color:#9e9894;font-size:13px">'+m.tag+'</div></div>';
+   el.onclick=()=>{selectMehfil(m.id);closeModal('mehfilModal')};l.appendChild(el);
+ });
+}
+function sceneGradient(id,i){
+ const presets={
+ bus:['linear-gradient(120deg,#e8a24b,#153d5b)','linear-gradient(120deg,#2b1712,#1e4a66)','linear-gradient(120deg,#182f45,#5c3322)'],
+ saloon:['linear-gradient(120deg,#3d251b,#1a1114)','linear-gradient(120deg,#211821,#61412c)','linear-gradient(120deg,#2e1b15,#121217)'],
+ sad:['linear-gradient(120deg,#26334b,#0b1020)','linear-gradient(120deg,#3d4052,#171725)','linear-gradient(120deg,#171c2a,#321c2b)'],
+ pyaar:['linear-gradient(120deg,#f08a62,#6a203c)','linear-gradient(120deg,#5c202b,#d8a05b)','linear-gradient(120deg,#273e62,#c46b6b)'],
+ daru:['url("assets/ai-daru-mehefil.png")','linear-gradient(120deg,#4b2517,#0e1831)','linear-gradient(120deg,#2c160f,#3d1737)']
+ };
+ const a=presets[id]||['linear-gradient(120deg,#2a2348,#152c39)','linear-gradient(120deg,#3d2334,#19223c)','linear-gradient(120deg,#1d2e3a,#38251b)'];
+ return a[i%a.length];
+}
+function renderThemes(){
+ const l=$('themeList');l.innerHTML='';
+ selected.themes.forEach((t,i)=>{const el=document.createElement('div');el.className='theme';el.style.backgroundImage=sceneGradient(selected.id,i);el.innerHTML='<span>'+t[1]+' '+t[0]+'</span>';el.onclick=()=>{selectedTheme=i;applyTheme();closeModal('themeModal');toast('Theme changed to '+t[0])};l.appendChild(el)});
+}
+function selectMehfil(id){
+ const m=MEHFILS.find(x=>x.id===id);if(!m)return;selected=m;selectedTheme=0;retry=0;applyTheme();toast(m.name+' selected');
+ if(ready){loadSelected(true)}
+}
+function loadSelected(random=true){
+ if(!player||!ready)return;
+ switching=true;retry=0;
+ try{
+   player.setShuffle(true);
+   player.loadPlaylist({list:selected.playlist,index:random?Math.floor(Math.random()*6):0,startSeconds:0});
+   $('songTitle').textContent='Loading a random song...';$('songArtist').textContent=selected.name;
+   $('audioStatus').textContent='Loading '+selected.name+'...';
+ }catch(e){toast('Player could not load this playlist');}
+}
+function updateSong(){
+ if(!player)return;
+ try{
+   const d=player.getVideoData(); if(d&&d.title){$('songTitle').textContent=d.title;$('songArtist').textContent=d.author||selected.name;$('audioStatus').textContent='Playing · '+d.title}
+ }catch(e){}
+}
+function onPlayerReady(){ready=true;toast('Player ready');if(started)loadSelected(true)}
+function onPlayerStateChange(e){
+ const s=e.data;
+ if(s===YT.PlayerState.PLAYING){started=true;updateSong();$('playBtn').textContent='⏸';$('audioStatus').textContent='Playing · '+$('songTitle').textContent}
+ if(s===YT.PlayerState.PAUSED){$('playBtn').textContent='▶'}
+ if(s===YT.PlayerState.ENDED){player.nextVideo()}
+}
+function onPlayerError(e){
+ // 2,5,100,101,150 are skipped instead of showing an ugly error screen.
+ const codes=[2,5,100,101,150];
+ if(codes.includes(e.data)){retry++;$('audioStatus').textContent='Skipping unavailable song…';toast('YouTube rejected this song — skipping');setTimeout(()=>{try{player.nextVideo()}catch(_){loadSelected(true)}},350);return}
+ toast('YouTube player error '+e.data)
+}
+window.onYouTubeIframeAPIReady=function(){
+ player=new YT.Player('playerHost',{height:'380',width:'100%',videoId:'',playerVars:{autoplay:0,controls:1,rel:0,playsinline:1,enablejsapi:1,origin:location.origin,modestbranding:1},events:{onReady:onPlayerReady,onStateChange:onPlayerStateChange,onError:onPlayerError}});
+};
+$('startBtn').onclick=()=>{started=true;if(!ready){toast('Player is connecting…');return}loadSelected(true)};
+$('playBtn').onclick=()=>{if(!player||!ready)return;const s=player.getPlayerState();if(s===YT.PlayerState.PLAYING)player.pauseVideo();else player.playVideo()};
+$('nextBtn').onclick=()=>{if(player&&ready)player.nextVideo()};
+$('prevBtn').onclick=()=>{if(player&&ready)player.previousVideo()};
+$('mehfilBtn').onclick=()=>{renderMehfilList();openModal('mehfilModal');setTimeout(()=>$('searchInput').focus(),100)};
+$('catalogBtn').onclick=()=>{$('mehfilBtn').click()};
+$('themeBtn').onclick=()=>{renderThemes();openModal('themeModal')};
+$('searchInput').oninput=e=>renderMehfilList(e.target.value);
+$('audioToggle').onclick=()=>{audio=!audio;$('audioToggle').classList.toggle('on',audio);$('screen').classList.toggle('audio',audio);$('modeLabel').textContent=audio?'Audio':'Video';toast(audio?'Audio mode on 🎧':'Video mode on 🎬')};
+document.querySelectorAll('.react').forEach(b=>b.onclick=()=>{const k=b.dataset.r;counts[k]++;b.querySelector('b').textContent=counts[k];const total=Object.values(counts).reduce((a,x)=>a+x,0);const pct=Math.min(99,Math.round(62+total*1.8));$('meterValue').textContent=pct+'%';$('meterFill').style.width=pct+'%'});
+applyTheme();renderMehfilList();
+</script>
+</body>
+</html>
