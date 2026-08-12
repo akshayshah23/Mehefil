@@ -76,15 +76,40 @@ function renderCatalog(filter=''){const c=$('catalog');c.innerHTML='';MEHFILS.fi
 function renderMehfilList(filter=''){const l=$('mehfilList');l.innerHTML='';MEHFILS.filter(m=>(m.name+' '+m.tag).toLowerCase().includes(filter.toLowerCase())).forEach(m=>{const e=document.createElement('div');e.className='item';e.innerHTML=`<div class="emoji">${m.emoji}</div><div><strong>${m.name}</strong><br><small>${m.tag}</small></div>`;e.onclick=()=>{selectMehfil(m.id);closeModal('mehfilModal')};l.appendChild(e)})}
 function renderThemes(){const l=$('themeList');l.innerHTML='';selected.themes.forEach((name,i)=>{const e=document.createElement('div');e.className='theme '+(i===themeIndex?'active':'');e.style.backgroundImage=`linear-gradient(180deg,transparent,rgba(0,0,0,.82)),url("${themePath(selected,i)}")`;e.innerHTML=`<span>${emojis[(i+selected.name.length)%emojis.length]} ${name}</span>`;e.onclick=()=>{themeIndex=i;applyTheme();closeModal('themeModal');toast('Theme changed · '+name)};l.appendChild(e)})}
 function selectMehfil(id){const m=MEHFILS.find(x=>x.id===id);if(!m)return;selected=m;themeIndex=0;applyTheme();toast(m.name+' selected');if(ready&&started)startPlaylist(true)}
-function startPlaylist(random=true){if(!player||!ready)return;const token=++loadToken;const index=random?Math.floor(Math.random()*8):0;$('songTitle').textContent='Loading a random song...';$('songArtist').textContent=selected.name;$('audioStatus').textContent='Loading '+selected.name+'...';try{player.setShuffle(true);player.loadPlaylist({list:selected.playlist,index, startSeconds:0});setTimeout(()=>{if(token!==loadToken)return;try{player.playVideo()}catch(e){}},650)}catch(e){toast('Playlist could not be loaded');}}
+function startPlaylist(random=true){
+ if(!player||!ready){toast('Music player is not ready yet');return;}
+ const token=++loadToken;
+ $('songTitle').textContent=random?'Loading a random song...':'Loading playlist...';
+ $('songArtist').textContent=selected.name;
+ $('audioStatus').textContent='Loading '+selected.name+'...';
+ try{
+   player.loadPlaylist({list:selected.playlist,listType:'playlist',index:0,startSeconds:0});
+   setTimeout(()=>{
+     if(token!==loadToken||!player)return;
+     try{
+       player.setShuffle(true);
+       if(random) player.nextVideo();
+       setTimeout(()=>{if(token===loadToken){try{player.playVideo();}catch(e){}}},500);
+     }catch(e){try{player.playVideo();}catch(_){}}
+   },1200);
+ }catch(e){
+   $('audioStatus').textContent='Could not load this playlist';
+   toast('Playlist could not be loaded');
+ }
+}
 function updateSong(){try{const d=player.getVideoData();if(d&&d.title){$('songTitle').textContent=d.title;$('songArtist').textContent=d.author||selected.name;$('audioStatus').textContent='Playing · '+d.title}}catch(e){}}
 function onPlayerReady(){ready=true;toast('YouTube player ready');if(started)startPlaylist(true)}
 function onState(e){if(e.data===YT.PlayerState.PLAYING){started=true;$('playBtn').textContent='⏸';updateSong();$('audioStatus').textContent='Playing · '+$('songTitle').textContent}else if(e.data===YT.PlayerState.PAUSED){$('playBtn').textContent='▶'}else if(e.data===YT.PlayerState.ENDED){try{player.nextVideo()}catch(_){} }}
 function onError(e){const skip=[2,5,100,101,150];if(skip.includes(e.data)){toast('Song unavailable · skipping');$('audioStatus').textContent='YouTube rejected this song — skipping';setTimeout(()=>{try{player.nextVideo()}catch(_){startPlaylist(true)}},450)}else toast('YouTube player error '+e.data)}
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('playerHost',{height:'390',width:'100%',videoId:'',playerVars:{autoplay:0,controls:1,playsinline:1,rel:0,enablejsapi:1,origin:location.origin,iv_load_policy:3,fs:1},events:{onReady:onPlayerReady,onStateChange:onState,onError:onError}})};
-$('startBtn').onclick=()=>{started=true;if(!ready){toast('Player is connecting...');return}startPlaylist(true)};$('playBtn').onclick=()=>{if(!ready)return;const s=player.getPlayerState();s===YT.PlayerState.PLAYING?player.pauseVideo():player.playVideo()};$('nextBtn').onclick=()=>{if(player&&ready)player.nextVideo()};$('prevBtn').onclick=()=>{if(player&&ready)player.previousVideo()};
+window.onYouTubeIframeAPIReady=()=>{
+ const vars={autoplay:0,controls:1,playsinline:1,rel:0,enablejsapi:1,iv_load_policy:3,fs:1};
+ if(location.protocol==='http:'||location.protocol==='https:') vars.origin=location.origin;
+ player=new YT.Player('playerHost',{height:'390',width:'100%',videoId:'M7lc1UVf-VE',playerVars:vars,events:{onReady:onPlayerReady,onStateChange:onState,onError:onError}});
+};
+$('startBtn').onclick=()=>{started=true;if(!ready){toast('Player is connecting — it will start when ready');return}startPlaylist(true)};$('playBtn').onclick=()=>{if(!ready)return;const s=player.getPlayerState();s===YT.PlayerState.PLAYING?player.pauseVideo():player.playVideo()};$('nextBtn').onclick=()=>{if(player&&ready)player.nextVideo()};$('prevBtn').onclick=()=>{if(player&&ready)player.previousVideo()};
 $('videoMode').onclick=()=>{audio=false;$('videoMode').classList.add('active');$('audioMode').classList.remove('active');$('screen').classList.remove('audio');toast('Video mode')};$('audioMode').onclick=()=>{audio=true;$('audioMode').classList.add('active');$('videoMode').classList.remove('active');$('screen').classList.add('audio');toast('Audio mode 🎧')};
 $('mehfilBtn').onclick=()=>{renderMehfilList();openModal('mehfilModal');setTimeout(()=>$('searchInput').focus(),100)};$('catalogBtn').onclick=()=>{$('mehfilBtn').click()};$('themeBtn').onclick=()=>{renderThemes();openModal('themeModal')};$('searchInput').oninput=e=>renderMehfilList(e.target.value);document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>closeModal(b.dataset.close));document.querySelectorAll('.react').forEach(b=>b.onclick=()=>{const k=b.dataset.r;reactions[k]++;b.querySelector('b').textContent=reactions[k];const total=Object.values(reactions).reduce((a,x)=>a+x,0);const pct=Math.min(99,62+total*2);$('meterValue').textContent=pct+'%';$('meterFill').style.width=pct+'%';$('liveCount').textContent=648+Math.min(99,total)});
 applyTheme();renderMehfilList();
+setTimeout(()=>{if(!ready){$('audioStatus').textContent='Waiting for YouTube player…';}},3500);
 </script>
 </body></html>
